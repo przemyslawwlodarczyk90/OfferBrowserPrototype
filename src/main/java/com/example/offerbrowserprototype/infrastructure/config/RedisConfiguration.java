@@ -39,6 +39,9 @@ public class RedisConfiguration {
     @Value("${spring.data.redis.port:6379}")
     private int redisPort;
 
+    @Value("${spring.data.redis.database:0}")
+    private int redisDatabase;
+
     @Value("${spring.cache.redis.time-to-live:600000}")
     private long cacheTtlMs;
 
@@ -52,6 +55,7 @@ public class RedisConfiguration {
             RedisStandaloneConfiguration configuration = new RedisStandaloneConfiguration();
             configuration.setHostName(redisHost);
             configuration.setPort(redisPort);
+            configuration.setDatabase(redisDatabase);
 
             JedisConnectionFactory jedisConnectionFactory = new JedisConnectionFactory(configuration);
             logger.info("RedisConnectionFactory initialized successfully.");
